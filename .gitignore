@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets and ML Models
+*.csv
+*.pkl
+artifacts/
+catboost_info/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+tmdb_5000_credits.csv
+tmdb_5000_movies.csv
+movie_list.pkl
+similarity.pkl
