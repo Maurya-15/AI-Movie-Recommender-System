@@ -266,7 +266,7 @@ try:
     model_name = type(pipe.named_steps['model']).__name__
     num_feats = len(pipe.named_steps['preprocessor'].get_feature_names_out())
 except:
-    model_name = "XGBoost Regressor"
+    model_name = "CatBoost"
     num_feats = "21"
 
 pseudo_conf = min(99.2, max(75.0, 80 + (pred_q - 6.0) * 4))

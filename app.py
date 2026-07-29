@@ -107,13 +107,16 @@ if movie_title:
             st.session_state.recent_searches.insert(0, movie_title)
             st.session_state.recent_searches = st.session_state.recent_searches[:20]
 
-        # Render hero
-        render_hero_card(details, movie_title, st.session_state.favorite_movies)
+        if not details or details.get('title') == 'Unknown':
+            st.info(f"No info in dataset for **{movie_title}**.")
+        else:
+            # Render hero
+            render_hero_card(details, movie_title, st.session_state.favorite_movies)
 
-        st.markdown("<div class='section-divider'></div>", unsafe_allow_html=True)
+            st.markdown("<div class='section-divider'></div>", unsafe_allow_html=True)
 
-        # Movie Vibes (rule-based, no ML)
-        render_personality_section(details)
+            # Movie Vibes (rule-based, no ML)
+            render_personality_section(details)
 
     else:
         st.warning(f"Could not find TMDB data for **{movie_title}**.")

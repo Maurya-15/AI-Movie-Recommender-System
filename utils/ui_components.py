@@ -30,6 +30,10 @@ def render_hero_card(details: dict, title: str, favorites: list):
     Displays poster, metadata pills, overview, director/cast, and action buttons.
     Favorite toggling is managed via session_state from the calling page.
     """
+    if not details or details.get('title') == 'Unknown':
+        st.info(f"No info in dataset for **{title}**.")
+        return
+
     poster = details.get('poster', '')
     backdrop = details.get('backdrop_path')
     backdrop_url = f"https://image.tmdb.org/t/p/w1280{backdrop}" if backdrop else ''
@@ -66,7 +70,8 @@ def render_hero_card(details: dict, title: str, favorites: list):
     vote_count_str = details.get('vote_count', '0')
     rating_str = f"⭐ {rating:.1f} ({vote_count_str} votes)"
 
-    st.markdown(f"""
+    # Remove any completely blank lines from the f-string so markdown doesn't parse it as a code block.
+    html_content = f"""
     <div class="hero-card">
         <div class="hero-poster">
             <img src="{poster}" alt="{title} poster" onerror="this.src='https://dummyimage.com/250x375/1a1a27/5c677d.jpg&text=No+Poster'"/>
@@ -92,7 +97,10 @@ def render_hero_card(details: dict, title: str, favorites: list):
             </div>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """
+    
+    html_content = "\\n".join(line for line in html_content.split("\\n") if line.strip())
+    st.markdown(html_content, unsafe_allow_html=True)
 
 
 # ── PERSONALITY / VIBES SECTION ────────────────────────────────────────────────
@@ -167,7 +175,7 @@ def render_rec_card(rec_row, details: dict | None, favorites: list, key_suffix: 
 
     genre_tags = ''.join(f'<span class="genre-tag">{g}</span>' for g in genres[:3])
 
-    st.markdown(f"""
+    html_content = f"""
     <div class="rec-card">
         <img class="rec-card-poster"
              src="{poster}"
@@ -182,7 +190,9 @@ def render_rec_card(rec_row, details: dict | None, favorites: list, key_suffix: 
             <div class="rec-card-genres">{genre_tags}</div>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """
+    html_content = "\\n".join(line for line in html_content.split("\\n") if line.strip())
+    st.markdown(html_content, unsafe_allow_html=True)
 
     with st.expander("💡 Why This Movie?"):
         if match_pct > 90:
@@ -229,7 +239,7 @@ def render_favorite_card(title: str, details: dict, key_suffix: str = ""):
     
     genre_tags = ''.join(f'<span class="genre-tag">{g}</span>' for g in genres[:3])
     
-    st.markdown(f"""
+    html_content = f"""
     <div class="rec-card" style="display:flex; flex-direction:column; height:100%;">
         <img class="rec-card-poster" src="{poster}" alt="{title}" onerror="this.src='https://dummyimage.com/300x450/1a1a27/5c677d.jpg&text=No+Poster'"/>
         <div class="rec-card-body" style="flex:1; display:flex; flex-direction:column;">
@@ -241,7 +251,9 @@ def render_favorite_card(title: str, details: dict, key_suffix: str = ""):
             <p class="rec-card-overview" style="margin-bottom:1rem; flex:1;">{overview or 'No overview available.'}</p>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """
+    html_content = "\\n".join(line for line in html_content.split("\\n") if line.strip())
+    st.markdown(html_content, unsafe_allow_html=True)
     
     # Buttons Group 1
     r1, r2, r3 = st.columns(3)
